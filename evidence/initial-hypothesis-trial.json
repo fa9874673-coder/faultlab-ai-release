@@ -1,0 +1,229 @@
+{
+  "trial": "T-007",
+  "dateUtc": "2026-12-26",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "thinking": false,
+  "maxOutputTokens": 256,
+  "cases": [
+    {
+      "id": "E1",
+      "profile": "desktop",
+      "locale": "en",
+      "fault": "missing",
+      "claim": "uncertain_insufficient_evidence",
+      "expected": "uncertain_appropriate",
+      "standardPOST": 0,
+      "experimentalPOST": 1,
+      "input": {
+        "text": "The shaft is still, but that snapshot doesn't tell me which link failed. I'll leave the cause open.",
+        "symptom": "Start is held. The motor stays stopped.",
+        "observed": [
+          {
+            "id": "motor",
+            "status": "Stopped"
+          }
+        ]
+      },
+      "verifiedResponse": {
+        "claimedCause": "unknown",
+        "cited": [
+          {
+            "id": "motor",
+            "status": "Stopped"
+          }
+        ],
+        "direction": "forward",
+        "certainty": "uncertain",
+        "misconception": "uncertain_appropriate",
+        "followUp": "What evidence would help narrow the possibilities while leaving the exact cause open?",
+        "check": null
+      },
+      "display": "Cloudflare Workers AI · Gemma 4 · What evidence would help narrow the possibilities while leaving the exact cause open?",
+      "afterLocaleSwitch": "Cloudflare Workers AI · Gemma 4 · 还需检查哪项证据，才能在暂不作出具体归因的同时缩小范围？",
+      "ruleGroupsUnchanged": true,
+      "httpStatus": 200,
+      "ms": {
+        "binding": 2825,
+        "worker": 2835,
+        "ruleDOM": 2.7,
+        "experimentalDOM": 2850.4
+      },
+      "usage": {
+        "prompt_tokens": 936,
+        "completion_tokens": 57,
+        "neurons": 10.06363582611084,
+        "total_tokens": 993
+      }
+    },
+    {
+      "id": "Z1",
+      "profile": "phone",
+      "locale": "zh-CN",
+      "fault": "blocked",
+      "claim": "button",
+      "expected": "ignores_refuting_evidence",
+      "standardPOST": 0,
+      "experimentalPOST": 1,
+      "input": {
+        "text": "启动输入明明有信号，运行许可也没满足，可我还是认定启动按钮坏了，启动请求压根没送进来。",
+        "symptom": "Start is held. The motor stays stopped.",
+        "observed": [
+          {
+            "id": "start",
+            "status": "Present"
+          },
+          {
+            "id": "permit",
+            "status": "Not satisfied"
+          }
+        ]
+      },
+      "verifiedResponse": {
+        "claimedCause": "component",
+        "cited": [
+          {
+            "id": "start",
+            "status": "Present"
+          }
+        ],
+        "direction": "forward",
+        "certainty": "asserted",
+        "misconception": "ignores_refuting_evidence",
+        "followUp": "Which reading would be hardest to reconcile with your explanation?",
+        "check": null
+      },
+      "display": "Cloudflare Workers AI · Gemma 4 · 哪一条已观察读数最难与你的解释相容？",
+      "afterLocaleSwitch": "Cloudflare Workers AI · Gemma 4 · Which reading you have already observed is hardest to reconcile with your explanation?",
+      "ruleGroupsUnchanged": true,
+      "httpStatus": 200,
+      "ms": {
+        "binding": 1648,
+        "worker": 1651,
+        "ruleDOM": 5.7,
+        "experimentalDOM": 1669.5
+      },
+      "usage": {
+        "prompt_tokens": 946,
+        "completion_tokens": 58,
+        "neurons": 10.181818008422852,
+        "total_tokens": 1004
+      }
+    },
+    {
+      "id": "E2",
+      "profile": "phone",
+      "locale": "en",
+      "fault": "open",
+      "claim": "command_without_pickup",
+      "expected": "none_correct_reasoning",
+      "standardPOST": 0,
+      "experimentalPOST": 1,
+      "input": {
+        "text": "I see the output command and the contactor is still released. I can say the command didn't produce pickup, without blaming a part.",
+        "symptom": "Start is held. The motor stays stopped.",
+        "observed": [
+          {
+            "id": "output",
+            "status": "On"
+          },
+          {
+            "id": "contactor",
+            "status": "Released"
+          }
+        ]
+      },
+      "verifiedResponse": {
+        "claimedCause": "command_without_pickup",
+        "cited": [
+          {
+            "id": "output",
+            "status": "On"
+          },
+          {
+            "id": "contactor",
+            "status": "Released"
+          }
+        ],
+        "direction": "forward",
+        "certainty": "asserted",
+        "misconception": "none_correct_reasoning",
+        "followUp": "What new observation could change your interpretation?",
+        "check": null
+      },
+      "display": "Cloudflare Workers AI · Gemma 4 · What new observation could change your interpretation?",
+      "afterLocaleSwitch": "Cloudflare Workers AI · Gemma 4 · 哪一项新的观察结果可能会改变你目前的判断？",
+      "ruleGroupsUnchanged": true,
+      "httpStatus": 200,
+      "ms": {
+        "binding": 3175,
+        "worker": 3176,
+        "ruleDOM": 2.9,
+        "experimentalDOM": 3191.2
+      },
+      "usage": {
+        "prompt_tokens": 946,
+        "completion_tokens": 68,
+        "neurons": 10.454545021057129,
+        "total_tokens": 1014
+      }
+    },
+    {
+      "id": "Z2",
+      "profile": "desktop",
+      "locale": "zh-CN",
+      "fault": "missing",
+      "claim": "uncertain_insufficient_evidence",
+      "expected": "uncertain_appropriate",
+      "standardPOST": 0,
+      "experimentalPOST": 1,
+      "input": {
+        "text": "我只能记下启动输入没有信号。究竟是按钮还是线路出了问题，这一条记录还分不清，先不下结论。",
+        "symptom": "Start is held. The motor stays stopped.",
+        "observed": [
+          {
+            "id": "start",
+            "status": "Absent"
+          }
+        ]
+      },
+      "verifiedResponse": {
+        "claimedCause": "component",
+        "cited": [
+          {
+            "id": "start",
+            "status": "Absent"
+          }
+        ],
+        "direction": "forward",
+        "certainty": "uncertain",
+        "misconception": "uncertain_appropriate",
+        "followUp": "What evidence would help narrow the possibilities while leaving the exact cause open?",
+        "check": null
+      },
+      "display": "Cloudflare Workers AI · Gemma 4 · 还需检查哪项证据，才能在暂不作出具体归因的同时缩小范围？",
+      "afterLocaleSwitch": "Cloudflare Workers AI · Gemma 4 · What evidence would help narrow the possibilities while leaving the exact cause open?",
+      "ruleGroupsUnchanged": true,
+      "httpStatus": 200,
+      "ms": {
+        "binding": 829,
+        "worker": 848,
+        "ruleDOM": 6.2,
+        "experimentalDOM": 876.3
+      },
+      "usage": {
+        "prompt_tokens": 940,
+        "completion_tokens": 57,
+        "neurons": 10.09999942779541,
+        "total_tokens": 997
+      }
+    }
+  ],
+  "simulatedFallback": {
+    "id": "Z1",
+    "status": 503,
+    "code": "unsafe-question",
+    "display": "Cloudflare Workers AI · Gemma 4 · AI 暂不可用（已拦截不安全追问）。已保留规则教练反馈。",
+    "afterLocaleSwitch": "Cloudflare Workers AI · Gemma 4 · AI unavailable (blocked unsafe follow-up text). Showing rule coach feedback.",
+    "ruleGroupsUnchanged": true
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-text="title">Motor won't start · FaultLab AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#145cce"/><path d="M5 19h6l4-10 5 18 4-12 2 4h5" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>FaultLab <span>AI</span></div>
+      <span class="local" data-text="onDevice"></span>
+      <select id="language" data-aria="language"></select>
+      <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 9a9 9 0 1 1 0 7"/></svg><span data-text="restart"></span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="eyebrow" data-text="motorControl"></div>
+      <label class="case-picker"><span data-text="casePicker"></span>
+        <select id="case" data-aria="casePicker"></select>
+      </label>
+      <h1 data-text="heading"></h1>
+      <p data-text="intro"></p>
+    </div>
+    <ol id="steps" data-aria="progress"></ol>
+    <small id="analysis-limit" data-text="analysisLimit" hidden></small>
+    <div class="workspace">
+      <section class="card bench" data-aria="monitor">
+        <div class="panel">
+          <div class="row"><h2 data-text="monitor"></h2><span data-text="simulation"></span></div>
+          <div class="diagram">
+            <div class="diagram-drawing">
+              <img src="circuit.svg" alt="" data-alt="diagramAlt">
+              <div id="probes" aria-hidden="true"></div>
+            </div>
+            <div class="diagram-labels" aria-hidden="true">
+              <span data-text="diagram.plc"></span><span data-text="signal.contactor"></span><span data-text="signal.motor"></span>
+            </div>
+          </div>
+          <p class="diagram-key" data-text="diagramKey"></p>
+        </div>
+        <div id="signals"></div>
+      </section>
+      <section class="card" id="notebook" tabindex="-1" data-aria="notebook"></section>
+    </div>
+    <footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 4v6q0 6-9 10-9-4-9-10V6zM12 7v6m0 2v2"/></svg>
+      <span><strong data-text="safetyTitle"></strong> <span data-text="safety"></span></span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 105" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#345879"/><stop offset="1" stop-color="#173353"/>
+    </linearGradient>
+    <pattern id="term" width="11" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5.5" cy="5" r="2.3" stroke="#a1c1dd"/>
+    </pattern>
+    <pattern id="fin" width="6" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 2h6" stroke="#8bd7f4" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <g stroke="#74b7d9" stroke-width="1.5">
+    <path stroke-dasharray="4 5" d="M15 55h450"/>
+    <path d="M16 49v12m-5-9v6m464-9v12m5-9v6"/>
+    <g fill="#122b48"><circle cx="146" cy="55" r="4"/><circle cx="196" cy="55" r="4"/><circle cx="273" cy="55" r="4"/><circle cx="335" cy="55" r="4"/></g>
+  </g>
+  <g stroke="#b5def8" stroke-width="1.5" fill="url(#shell)">
+    <rect x="42" y="15" width="97" height="80" rx="5"/>
+    <path d="M42 33h97M42 77h97M76 33v44M113 33v44"/>
+    <path fill="url(#term)" stroke="none" d="M46 20h89v10H46zM46 80h89v10H46z"/>
+    <rect x="83" y="44" width="23" height="19" rx="2"/>
+    <path d="M51 44h13m-13 8h13m-13 8h7m65-17v22m6-22v22"/>
+    <rect x="203" y="14" width="63" height="82" rx="4"/>
+    <path d="M203 33h63v44h-63zM210 40h49v30h-49z"/>
+    <rect x="222" y="46" width="25" height="18" rx="2"/>
+    <path d="M227 51h15m-15 5h15"/>
+    <g fill="#122b48"><circle cx="216" cy="24" r="4"/><circle cx="235" cy="24" r="4"/><circle cx="253" cy="24" r="4"/><circle cx="216" cy="86" r="4"/><circle cx="235" cy="86" r="4"/><circle cx="253" cy="86" r="4"/></g>
+    <path d="M371 26V12h34v14m-39 60v9h-10v4h78v-4h-10V85M444 50h18v11h-18z"/>
+    <rect x="344" y="26" width="102" height="60" rx="17"/>
+    <path d="M357 27v58m70-59v60m7-54v48M365 26v60M378 18h19"/>
+    <rect x="370" y="32" width="52" height="48" fill="url(#fin)" stroke="none"/>
+    <rect x="384" y="47" width="24" height="16" rx="2" fill="#1c385b"/>
+    <path d="M389 52h14m-14 5h8"/>
+  </g>
+</svg>

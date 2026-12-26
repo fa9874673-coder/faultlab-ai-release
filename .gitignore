@@ -1,0 +1,13 @@
+node_modules/
+artifacts/
+.wrangler/
+**/.wrangler/
+.env
+.env.*
+**/.env
+**/.env.*
+.dev.vars*
+**/.dev.vars*
+wrangler.local.*
+**/wrangler.local.*
+*.log

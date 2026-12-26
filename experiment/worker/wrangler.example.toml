@@ -1,0 +1,26 @@
+# Inert template. No public routes. Do not deploy without explicit authorization.
+name = "faultlab-reasoning-experiment"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Budget"]
+
+[vars]
+ENABLED = "false"
+ALLOWED_ORIGIN = ""
+# Model: @cf/google/gemma-4-26b-a4b-it (free tier docs: 9,091 neurons / 1M input,
+# 27,273 neurons / 1M output). Conservative bound for <=3,000 input + <=512 output tokens
+# is ~41 neurons/call. Keep 0 until the operator confirms live dashboard billing and
+# sets a verified worst-case cap (e.g. 80-100 neurons/call -> 90-112 calls/day in 9,000).
+MAX_NEURONS_PER_CALL = "0"

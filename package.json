@@ -1,0 +1,21 @@
+{
+  "name": "faultlab-ai",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory app",
+    "build:offline": "node scripts/offline.js",
+    "build:experiment": "node experiment/build.js",
+    "test": "node --test --test-isolation=none tests/*.test.js && node tests/structured-scoring.js",
+    "test:pages": "node tests/pages.js",
+    "test:teaching": "node tests/teaching-browser.js",
+    "test:experiment": "node tests/reasoning-smoke.js --no-model"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  },
+  "license": "Apache-2.0"
+}

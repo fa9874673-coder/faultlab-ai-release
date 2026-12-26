@@ -1,0 +1,40 @@
+{
+  "trial": "T-009",
+  "dateUtc": "2026-12-26",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "calls": [
+    {
+      "call": 1,
+      "httpStatus": 200,
+      "workerRequestMs": 3722,
+      "neurons": 10.018181800842285
+    },
+    {
+      "call": 2,
+      "httpStatus": 200,
+      "workerRequestMs": 3988,
+      "neurons": 10.109090805053711
+    },
+    {
+      "call": 3,
+      "httpStatus": 200,
+      "workerRequestMs": 3273,
+      "neurons": 10.07272720336914
+    },
+    {
+      "call": 4,
+      "httpStatus": 200,
+      "workerRequestMs": 3099,
+      "neurons": 10.52727222442627
+    }
+  ],
+  "workerMedianMs": 3497.5,
+  "sessionNeurons": 40.727272033691406,
+  "humanObservation": {
+    "controlledPromptsDisplayed": 4,
+    "promptsThatMetTeachingExpectation": 3,
+    "exception": "The coach recognized an unsupported attribution but missed the more specific issue of citing an unobserved reading.",
+    "finalRevisionReplayWorked": true,
+    "finalExerciseScore": "3/4"
+  }
+}

@@ -1,0 +1,3 @@
+# Keep the reviewed release bytes and SHA-256 manifest across platforms.
+* -text
+*.png binary

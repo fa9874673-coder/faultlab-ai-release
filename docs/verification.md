@@ -1,6 +1,14 @@
-# Local release verification
+# Release verification
 
-Candidate `16acfbce49f24105b6f458d244413c3c429a8e8b` ? 26 December 2026
+## T-010 freeze · December 27, 2026
+
+The [judging site](https://faultlab-ai.fa9874673.workers.dev/) uses the proxy build and real Workers AI Binding. The public Worker source includes the January 3 cutoff. The example configuration keeps public routing and inference off. The [service guide](experiment.md) describes the live limits.
+
+- All 17 static files on the judging site matched the proxy build. All 12 application files on GitHub Pages matched the standard app. The offline file rebuilt with the same SHA-256 as T-009.
+- All 25 unit tests passed, including the last second of January 2 worldwide, cutoff rejection, daily budget exhaustion and the UTC reset. The structured scoring checks passed in both languages.
+- The local Pages, teaching and experiment browser suites passed on desktop and simulated touch-phone viewports. They cover rule fallback, replay and intercepted proxy responses. The freeze checks made no model calls.
+
+## Earlier T-009 verification · December 26, 2026
 
 | Check | Result |
 |---|---|
@@ -16,10 +24,8 @@ Candidate `16acfbce49f24105b6f458d244413c3c429a8e8b` ? 26 December 2026
 
 Checks used Node.js 24.18.0, Playwright Core 1.56.1 and Chrome 159.0.8154.113. For the Pages check, the browser harness blocked the optional English classifier and exercised keyword fallback. In the exact offline file test, a script policy applied after page load blocked both optional text-analysis modules. These browser checks cover UI and deterministic scores rather than classifier quality. The historical evidence remains [separate](../evidence/README.md).
 
-The workflow is prepared for manual dispatch. Its GitHub-hosted deployment and a physical Android run remain to be checked.
-
 ## Publication audit
 
-The release was assembled from a commit-pinned file allowlist. The standard app, optional experiment source, offline file and offline build script retain their exact candidate bytes. The archival scan checked source text, embedded JavaScript and SVG, local links and PNG chunk types. It found no credential patterns, account identifiers or personal absolute paths in the published files. The release excludes private repository history, collaboration records, evaluation datasets, temporary configurations, dependencies on disk and runtime caches.
+The release was assembled from a commit-pinned file allowlist. T-010 retains the original standard app, browser experiment, model adapter, offline file and offline build script. The archival scan checked source text, embedded JavaScript and SVG, local links and PNG chunk types. It found no credential patterns, account identifiers or personal absolute paths in the published files. The release excludes private repository history, collaboration records, evaluation datasets, temporary configurations, dependencies on disk and runtime caches.
 
 The Pages workflow accepts manual dispatch from the default branch. It uploads the standard static files together with the project license and notice. The public experiment configuration example stays disabled until an authorized operator supplies a local configuration.

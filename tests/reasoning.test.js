@@ -260,6 +260,33 @@ test('same-origin adapter through Worker to simulated binding and back, with fai
   assert.deepEqual(logs, ['unsafe-question'])
 })
 
+test('judging includes Jan 2 AoE and stops before another reservation', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-28T01:00:00+08:00') })
+  const env = localEnv('120')
+  const calls = t.mock.method(env.AI, 'run')
+  assert.equal((await send(env)).status, 200)
+  t.mock.timers.setTime(Date.parse('2027-01-02T23:59:59-12:00'))
+  assert.equal((await send(env)).status, 200)
+  t.mock.timers.tick(1000)
+  assert.equal((await send(env)).status, 503)
+  assert.equal(calls.mock.callCount(), 2)
+})
+
+test('judging budget admits 75 calls across minutes, then closes until UTC midnight', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-01T14:00:00Z') })
+  const env = localEnv('120')
+  const calls = t.mock.method(env.AI, 'run')
+  for (let i = 0; i < 75; i++) {
+    t.mock.timers.tick(60000)
+    assert.equal((await send(env)).status, 200)
+  }
+  t.mock.timers.setTime(Date.parse('2027-01-01T23:59:59Z'))
+  assert.equal((await send(env)).status, 429)
+  assert.equal(calls.mock.callCount(), 75)
+  t.mock.timers.tick(1000)
+  assert.equal((await send(env)).status, 200)
+})
+
 test('Worker accepts 500-char Chinese input, enforces boundaries, rate limits and cutoff', async t => {
   t.mock.timers.enable({ apis: ['Date'], now })
   const env = localEnv()

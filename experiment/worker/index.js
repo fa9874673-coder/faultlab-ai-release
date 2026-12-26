@@ -1,9 +1,9 @@
 import { validate } from '../web/protocol.js'
 import { extract } from './model.js'
 
-// Hard stop at contest deadline (Beijing time). Previous T-004 cutoff (2026-12-24 18:00 CST)
-// was superseded when T-004 was explicitly resumed on 2026-12-25.
-export const cutoff = Date.parse('2026-12-28T01:00:00+08:00')
+// T-010: keep the opt-in Binding available through January 2 Anywhere on Earth.
+// Static assets and the deterministic exercise remain available after the cutoff.
+export const cutoff = Date.parse('2027-01-03T12:00:00Z')
 // Async non-blocking budget: rule feedback renders immediately, so the Worker allows
 // 15 s for Gemma 4 26B-A4B (non-thinking) cold-start / free-tier queue jitter.
 export const workerTimeoutMs = 15000

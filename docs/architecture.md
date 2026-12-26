@@ -16,4 +16,4 @@ The browser keeps answers in memory. A language preference can be saved locally.
 
 The Worker validates the request and applies its origin, deadline, budget and rate checks before calling the Gemma 4 Binding. Both Worker and browser validate the seven-field response. The UI maps the checked label to an approved question. Remote text, suggested measurements and diagnosis do not enter the simulator. The rule coach keeps operating if the model response is delayed, rejected or unavailable. A hypothesis preview is available only before the initial submission; revision feedback appears in replay.
 
-The published Pages artifact comes from `app/` alone. The optional inference adapter and Worker remain separate local development tools. [Run the local experiment](experiment.md)
+The published Pages artifact comes from `app/` alone. The [live site](https://faultlab-ai.fa9874673.workers.dev/) serves the proxy build and the Worker on one origin. The [experiment guide](experiment.md) explains the service window, fallback and local variants.
